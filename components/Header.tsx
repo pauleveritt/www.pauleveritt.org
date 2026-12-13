@@ -46,6 +46,9 @@ export function Header(this: HeaderThis) {
               </a>
             </li>
           ))}
+          <li class="nav-item">
+            <a href="/feed/feed.xml">Feed</a>
+          </li>
         </ul>
       </nav>
     </header>

@@ -14,9 +14,18 @@ const baseLayoutThis = {
     description: "Site description",
     language: "en",
     title: "My Site",
+    url: "https://example.com/",
+    image: "/img/og.png",
+    author: {
+      name: "Author",
+      url: "https://example.com/about/",
+      jobTitle: "Job",
+      worksFor: "Company",
+      sameAs: [],
+    },
   },
   page: {
-    url: "http://localhost:3000/two",
+    url: "/two/",
   },
   useBundle: () => [".pdq {font-weight: bold}", null],
   eleventyNavigation: () => [
