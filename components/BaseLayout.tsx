@@ -5,6 +5,13 @@ not have `.11ty` in its name.
 
  */
 import { Header } from "./Header";
+import {
+  absoluteUrl,
+  scriptJson,
+  SiteMetadata,
+  siteGraph,
+  StructuredNode,
+} from "./structuredData";
 
 export type BaseLayoutThis = {
   description?: string;
@@ -12,10 +19,8 @@ export type BaseLayoutThis = {
   eleventy: {
     generator: string;
   };
-  metadata: {
-    description: string;
+  metadata: SiteMetadata & {
     language: string;
-    title: string;
   };
   page: {
     url: string;
@@ -27,11 +32,15 @@ export type BaseLayoutThis = {
 export type BaseLayoutProps = {
   children?: JSX.Children;
   content?: string;
+  // "article" for posts; everything else is a "website" for Open Graph.
+  ogType?: "article" | "website";
+  // An extra schema.org node for this page, such as a BlogPosting.
+  structuredData?: StructuredNode;
 };
 
 export function BaseLayout(
   this: BaseLayoutThis,
-  { children, content }: BaseLayoutProps,
+  { children, content, ogType = "website", structuredData }: BaseLayoutProps,
 ) {
   const {
     description,
@@ -46,17 +55,30 @@ export function BaseLayout(
   const baseURL = htmlBaseUrl(page.url);
   const css = useBundle("css")[0];
   const currentBuildDate = new Date().toISOString();
+  const canonical = absoluteUrl(page.url, metadata);
+  const pageDescription = description || metadata.description;
+  const image = absoluteUrl(metadata.image, metadata);
 
   return (
     <html lang={metadata.language}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta
-          name="description"
-          content={description || metadata.description}
-        />
+        <meta name="description" content={pageDescription} />
         <title>{title ? `${title} - ${metadata.title}` : metadata.title}</title>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:site_name" content={metadata.title} />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:title" content={title || metadata.title} />
+        <meta property="og:description" content={pageDescription} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+          {scriptJson(siteGraph(metadata, structuredData))}
+        </script>
         <link
           rel="alternate"
           href={`/feed/feed.xml`}

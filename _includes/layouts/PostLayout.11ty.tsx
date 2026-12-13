@@ -4,6 +4,11 @@ import { DateTime } from "luxon";
 import { readableDate } from "../../components/PostListItem";
 import { CollectionItem } from "../../components/commonTypes";
 import { TagList } from "../../components/TagList";
+import {
+  absoluteUrl,
+  personId,
+  SiteMetadata,
+} from "../../components/structuredData";
 
 export type PostLayoutThis = {
   getPreviousCollectionItem: (posts: CollectionItem[]) => CollectionItem;
@@ -18,6 +23,8 @@ export type PostLayoutData = {
   };
   content: string;
   date: string;
+  description?: string;
+  metadata: SiteMetadata;
   tags: string[];
   title: string;
   page: {
@@ -33,7 +40,8 @@ export default class PostLayout {
   }
 
   render(this: PostLayoutThis, data: PostLayoutData) {
-    const { collections, content, date, tags, title, page } = data;
+    const { collections, content, date, description, metadata, tags, title, page } =
+      data;
     const okaidia = readFileSync(
       "node_modules/prismjs/themes/prism-okaidia.css",
       { encoding: "utf8", flag: "r" },
@@ -55,8 +63,21 @@ export default class PostLayout {
     const previousPost = this.getPreviousCollectionItem.call(data, posts);
     const nextPost = this.getNextCollectionItem.call(data, posts);
 
+    const url = absoluteUrl(page.url, metadata);
+    const blogPosting = {
+      "@type": "BlogPosting",
+      "@id": `${url}#post`,
+      headline: title,
+      description: description || metadata.description,
+      datePublished: dt,
+      url,
+      mainEntityOfPage: url,
+      image: absoluteUrl(metadata.image, metadata),
+      author: { "@id": personId(metadata) },
+    };
+
     return (
-      <BaseLayout>
+      <BaseLayout ogType="article" structuredData={blogPosting}>
         <h1>{title}</h1>
         <ul class="post-metadata">
           <li>

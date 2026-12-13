@@ -57,6 +57,15 @@ const baseLayoutThis = {
     description: "Site description",
     language: "en",
     title: "My Site",
+    url: "https://example.com/",
+    image: "/img/og.png",
+    author: {
+      name: "Author",
+      url: "https://example.com/about/",
+      jobTitle: "Job",
+      worksFor: "Company",
+      sameAs: [],
+    },
   },
   getPreviousCollectionItem,
   getNextCollectionItem,
@@ -76,6 +85,7 @@ const postLayoutData: PostLayoutData = {
   },
   content: "<p>This is <em>THE</em> body.</p>",
   date: "2022-12-01",
+  metadata: baseLayoutThis.metadata,
   tags: ["first", "second", "third", "fourth", "fifth"],
   title: "This Post",
   page: {

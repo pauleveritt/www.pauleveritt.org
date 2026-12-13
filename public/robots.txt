@@ -1,0 +1,5 @@
+# Cloudflare prepends its managed content signals to this file.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.pauleveritt.org/sitemap.xml
