@@ -1,0 +1,10 @@
+---
+title: "CommonJS for ToDoMVC"
+description: "CommonJS for ToDoMVC, part of the Polyglot Python with PyCharm series."
+date: 2016-02-02
+templateEngineOverride: md
+---
+
+> Written in 2016 and kept for reference. Tools and versions have changed since.
+
+

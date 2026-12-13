@@ -1,0 +1,20 @@
+# Old URLs that other sites still link to. Format: from to status.
+/pylyglot/webpack                /articles/pylyglot/webpack/       301
+/pylyglot/webpack/*              /articles/pylyglot/webpack/       301
+/modules                         /articles/pylyglot/modules/       301
+/modules/*                       /articles/pylyglot/modules/       301
+/pythonic_js                     /articles/pylyglot/pythonic_js/   301
+/pythonic_js/*                   /articles/pylyglot/pythonic_js/   301
+/polyglot                        /articles/pylyglot/               301
+/polyglot/*                      /articles/pylyglot/:splat         301
+/posts/pylyglot/*                /articles/pylyglot/:splat         301
+/posts/docker_intro/*            /articles/docker_intro/           301
+/posts/type_hinting/*            /articles/type_hinting/           301
+/posts/pyrva-type-hinting/*      /articles/pyrva-type-hinting/     301
+/productive                      /about/                           301
+/productive/*                    /about/                           301
+/angular-dexie-todo              /about/                           301
+/angular-dexie-todo/*            /about/                           301
+/blog/archive/*                  /blog/                            301
+/blog/2015/*                     /blog/                            301
+/blog/atom.xml                   /feed/feed.xml                    301
