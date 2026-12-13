@@ -75,6 +75,11 @@ export default function (eleventyConfig) {
     "./node_modules/prismjs/themes/prism-okaidia.css": "/css/prism-okaidia.css",
   });
 
+  // Animated GIFs in the old articles skip the image plugin, so copy them as is.
+  eleventyConfig.addPassthroughCopy({
+    "content/articles/_images/*.gif": "articles/_images",
+  });
+
   // Filters
   eleventyConfig.addFilter("readableDate", (dateObj, format, zone) => {
     // Formatting tokens for Luxon: https://moment.github.io/luxon/#/formatting?id=table-of-tokens

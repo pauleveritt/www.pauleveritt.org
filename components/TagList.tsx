@@ -18,7 +18,7 @@ export function TagList(this: TagListThis, { tags }: TagListProps) {
   return (
     <>
       {filteredTags.map((tag, index) => {
-        const tagUrl = this.slugify(`/tags/${tag}/`);
+        const tagUrl = `/tags/${this.slugify(tag)}/`;
         return (
           <li>
             <a href={tagUrl} class="post-tag">
