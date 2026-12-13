@@ -51,3 +51,13 @@ test("Blog template renders", async () => {
   expect(screen.getAllByText("Manage Numbering with CSS Counters")).toBeTruthy;
   expect(document.head.innerHTML).toContain(".postlist {");
 });
+
+test("About page describes current work", async () => {
+  await getEleventyDoc(siteResults, "/about/");
+  const text = document.body.textContent;
+  expect(text).toContain("Python Developer Advocate at JetBrains");
+  expect(text).toContain("AI Our Way");
+  expect(text).toContain("PEP 750");
+  expect(text).toContain("Zope Corporation");
+  expect(document.head.innerHTML).toContain("build AI they control");
+});
