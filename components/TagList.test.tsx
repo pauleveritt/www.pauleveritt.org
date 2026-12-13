@@ -29,3 +29,13 @@ test("Tag list renders just one", async () => {
   const result = await jsxToString.call(thisThis, component);
   expect(result).not.toContain("<span>,");
 });
+
+test("Tag links point at the tag page", async () => {
+  const thisThis: TagListThis = {
+    // Like the real filter, this turns slashes into hyphens.
+    slugify: (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join("-"),
+  };
+  const component = <TagList tags={["One"]} />;
+  const result = await jsxToString.call(thisThis, component);
+  expect(result).toContain('href="/tags/one/"');
+});
