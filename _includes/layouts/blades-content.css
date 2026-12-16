@@ -1,0 +1,48 @@
+/* Use the site's palette for the blog's scoped Blades content modules. */
+:scope {
+  --pico-color: var(--text-color);
+  --pico-background-color: var(--surface-color);
+  --pico-muted-color: var(--muted-color);
+  --pico-h1-color: var(--text-color);
+  --pico-h2-color: var(--text-color);
+  --pico-h3-color: var(--text-color);
+  --pico-h4-color: var(--text-color);
+  --pico-h5-color: var(--text-color);
+  --pico-h6-color: var(--text-color);
+  --pico-font-family: var(--font-family);
+  --pico-font-weight: 400;
+  --pico-font-size: 1rem;
+  --pico-line-height: 1.5;
+  --pico-typography-spacing-vertical: 1rem;
+  --pico-typography-spacing-top: 1.5rem;
+  --pico-spacing: 1rem;
+  --pico-border-width: 1px;
+  --pico-table-border-color: var(--border-color);
+  --pico-table-row-stripped-background-color: var(--intro-color);
+  --pico-blockquote-border-color: var(--border-color);
+  --pico-blockquote-footer-color: var(--muted-color);
+  --pico-mark-background-color: var(--intro-color);
+  --pico-mark-color: var(--text-color);
+  --pico-ins-color: var(--text-color);
+  --pico-del-color: var(--text-color-link);
+  --pico-text-selection-color: var(--border-color);
+}
+
+h2, h3, h4, h5, h6 {
+  --pico-font-weight: 650;
+  --pico-line-height: 1.25;
+}
+
+h2 {
+  --pico-font-size: 1.65rem;
+}
+
+h3 {
+  --pico-font-size: 1.3rem;
+}
+
+@layer blades {
+  :where(p, li) {
+    line-height: var(--pico-line-height);
+  }
+}

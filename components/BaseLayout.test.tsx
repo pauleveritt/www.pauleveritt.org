@@ -113,4 +113,8 @@ test("Children instead of HTML string from Markdown", async () => {
   const result = <BaseLayout {...theseProps} />;
   document.body.innerHTML = await jsxToString.call(baseLayoutThis, result);
   expect(screen.getByText("The Children")).toBeDefined();
+  const main = screen.getByRole("main");
+  const skipLink = screen.getByRole("link", { name: "Skip to main content" });
+  expect(skipLink.getAttribute("href")).toBe(`#${main.id}`);
+  expect(main.getAttribute("tabindex")).toBe("-1");
 });

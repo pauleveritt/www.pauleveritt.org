@@ -109,9 +109,6 @@ test("BaseLayout for HTML string from Markdown body", async () => {
   expect(document.title).toBe(expected);
   expect(document.querySelector("main em")?.textContent).toBe("THE");
 
-  // setCSS got called
-  expect(css).toHaveBeenCalledTimes(2);
-
   // The post date
   const time = screen.getByRole("time");
   expect(time.getAttribute("dateTime")).toEqual("2022-12-01");
@@ -126,6 +123,16 @@ test("BaseLayout for HTML string from Markdown body", async () => {
   expect(continuations[0].textContent).toEqual(", ");
 
   // Navigate between posts
-  const navigation = screen.getByTitle("Posts Navigation");
-  expect(navigation.classList.contains("links-nextprev")).toBe(true);
+  const navigation = screen.getByRole("navigation", { name: "Post navigation" });
+  expect(navigation.querySelector(".links-nextprev")).toBeTruthy();
+});
+
+test.each([
+  ["<p>Text only</p>", 0],
+  ['<pre class="language-js"><code>value</code></pre>', 1],
+  ['<pre class="language-diff-js"><code>+value</code></pre>', 2],
+])("loads only the code styles needed for %s", (content, styleCount) => {
+  css.mockClear();
+  new PostLayout().render.call(baseLayoutThis, { ...postLayoutData, content });
+  expect(css).toHaveBeenCalledTimes(styleCount);
 });

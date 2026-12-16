@@ -15,7 +15,6 @@ export default {
     // Profiles for the Person structured data.
     sameAs: [
       "https://github.com/pauleveritt",
-      "https://bsky.app/profile/pauleveritt.org",
       "https://fosstodon.org/@pauleveritt",
       "https://x.com/paulweveritt",
       "https://www.linkedin.com/in/paeveritt/",

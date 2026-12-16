@@ -81,7 +81,10 @@ test("Person structured data links every profile", () => {
   const person = nodes("/about/").find((n) => n["@type"] === "Person");
   expect(person?.name).toBe("Paul Everitt");
   expect(person?.sameAs).toContain("https://github.com/pauleveritt");
-  expect(person?.sameAs).toContain("https://bsky.app/profile/pauleveritt.org");
+  expect(person?.sameAs).toContain("https://fosstodon.org/@pauleveritt");
+  const profile = head("/").querySelector('footer a[rel="me"]');
+  expect(profile?.getAttribute("href")).toBe("https://fosstodon.org/@pauleveritt");
+  expect(profile?.textContent).toBe("Mastodon");
 });
 
 test("posts carry BlogPosting structured data", () => {

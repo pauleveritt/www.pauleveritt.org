@@ -15,8 +15,9 @@ open, community-first values of Python. I call it AI Our Way.
 
 ## Now
 
-- **Teaching:** two DeepLearning.AI courses, _Spec-Driven Development with
-  Coding Agents_ and _AI Coding Workflows: From Cloud to Local_.
+- **Teaching:** two DeepLearning.AI courses, [Spec-Driven Development with
+  Coding Agents](https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents)
+  and [AI Coding Workflows: From Cloud to Local](https://www.deeplearning.ai/courses/ai-coding-workflows-from-cloud-to-local).
 - **Satyrn:** [a community project](https://satyrn.ai/) with a fine-tuned
   open model, a training pipeline and published evals, for agents that run
   on a laptop.
