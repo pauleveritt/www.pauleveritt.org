@@ -94,9 +94,9 @@ const postLayoutData: PostLayoutData = {
 };
 
 test("Silence unused symbol complaints", async () => {
-  expect(baseLayoutThis.htmlBaseUrl).toBeTruthy;
-  expect(baseLayoutThis.css).toBeTruthy;
-  expect(baseLayoutThis.useBundle).toBeTruthy;
+  expect(baseLayoutThis.htmlBaseUrl).toBeTypeOf("function");
+  expect(baseLayoutThis.css).toBeTypeOf("function");
+  expect(baseLayoutThis.useBundle).toBeTypeOf("function");
 });
 
 test("BaseLayout for HTML string from Markdown body", async () => {
@@ -107,6 +107,7 @@ test("BaseLayout for HTML string from Markdown body", async () => {
   // Title should have data() in it
   const expected = `${postLayoutData.title} - ${baseLayoutThis.metadata.title}`;
   expect(document.title).toBe(expected);
+  expect(document.querySelector("main em")?.textContent).toBe("THE");
 
   // setCSS got called
   expect(css).toHaveBeenCalledTimes(2);
@@ -125,5 +126,6 @@ test("BaseLayout for HTML string from Markdown body", async () => {
   expect(continuations[0].textContent).toEqual(", ");
 
   // Navigate between posts
-  expect(screen.getByTitle("Posts Navigation").className).toBeTruthy;
+  const navigation = screen.getByTitle("Posts Navigation");
+  expect(navigation.classList.contains("links-nextprev")).toBe(true);
 });

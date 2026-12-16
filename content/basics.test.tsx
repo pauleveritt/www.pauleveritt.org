@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { existsSync, readFileSync } from "fs";
 import { beforeAll, expect, test } from "vitest";
 import { Window } from "happy-dom";

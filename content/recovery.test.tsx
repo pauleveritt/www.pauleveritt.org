@@ -1,3 +1,5 @@
+// @vitest-environment node
+
 import { readFileSync } from "fs";
 import { beforeAll, describe, expect, test } from "vitest";
 import { EleventyPages, generateSite } from "../src/helpers";

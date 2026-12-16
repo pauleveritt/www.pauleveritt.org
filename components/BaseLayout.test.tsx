@@ -40,8 +40,8 @@ const commonProps: BaseLayoutProps = {
 };
 
 test("Silence unused symbol complaints", async () => {
-  expect(baseLayoutThis.htmlBaseUrl).toBeTruthy;
-  expect(baseLayoutThis.useBundle).toBeTruthy;
+  expect(baseLayoutThis.htmlBaseUrl).toBeTypeOf("function");
+  expect(baseLayoutThis.useBundle).toBeTypeOf("function");
 });
 
 test("BaseLayout for HTML string from Markdown body", async () => {
@@ -100,11 +100,11 @@ test("render MainLayout pre-page options", async () => {
   expect(description.content).toBe("This Description");
 });
 
-test("No CSS passed in means no script tag", async () => {
+test("Omits the style tag when the CSS bundle is empty", async () => {
+  const context = { ...baseLayoutThis, useBundle: () => ["", null] };
   const result = <BaseLayout />;
-  document.body.innerHTML = await jsxToString.call(baseLayoutThis, result);
-  const style = document.querySelector("style") as HTMLStyleElement;
-  expect(style).toBeUndefined;
+  document.body.innerHTML = await jsxToString.call(context, result);
+  expect(document.querySelector("style")).toBeNull();
 });
 
 test("Children instead of HTML string from Markdown", async () => {

@@ -4,6 +4,7 @@ The base for other layouts. Is never used directly, hence it does
 not have `.11ty` in its name.
 
  */
+import { html } from "jsx-async-runtime";
 import { Header } from "./Header";
 import {
   absoluteUrl,
@@ -45,14 +46,13 @@ export function BaseLayout(
   const {
     description,
     title,
-    htmlBaseUrl,
     eleventy,
     metadata,
     page,
     useBundle,
   } = this;
 
-  const baseURL = htmlBaseUrl(page.url);
+  const baseURL = this.htmlBaseUrl(page.url);
   const css = useBundle("css")[0];
   const currentBuildDate = new Date().toISOString();
   const canonical = absoluteUrl(page.url, metadata);
@@ -77,7 +77,7 @@ export function BaseLayout(
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json">
-          {scriptJson(siteGraph(metadata, structuredData))}
+          {html(scriptJson(siteGraph(metadata, structuredData)))}
         </script>
         <link
           rel="alternate"
@@ -93,7 +93,7 @@ export function BaseLayout(
         />
         <meta name="generator" content={eleventy.generator} />
         <link rel="stylesheet" href="/css/index.css" type="text/css" />
-        {css && <style>{css}</style>}
+        {css && <style>{html(css)}</style>}
         <link rel="icon" href="/img/favicon.svg" />
       </head>
       <body>
@@ -103,10 +103,10 @@ export function BaseLayout(
 
         <Header />
 
-        {content && <main id="skip">{content}</main>}
+        {content && <main id="skip">{html(content)}</main>}
         {children && <main id="skip">{children}</main>}
         <footer>
-          <div style={{ display: "none" }}>
+          <div style="display: none">
             This page {baseURL} was built on {currentBuildDate}
           </div>
         </footer>

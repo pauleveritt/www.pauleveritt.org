@@ -40,7 +40,7 @@ export function Header(this: HeaderThis) {
             <li class="nav-item">
               <a
                 href={navEntry.url}
-                aria-current={navEntry.url == page.url ? "page" : false}
+                aria-current={navEntry.url === page.url ? "page" : undefined}
               >
                 {navEntry.title}
               </a>

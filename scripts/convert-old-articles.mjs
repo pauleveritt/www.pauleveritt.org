@@ -7,7 +7,7 @@
 // in, and overwrites content/articles/.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
 import { Window } from "happy-dom";
 import TurndownService from "turndown";
 
