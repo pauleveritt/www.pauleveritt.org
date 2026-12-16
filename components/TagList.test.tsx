@@ -12,9 +12,9 @@ test("Tag list renders more than one", async () => {
   };
   const component = <TagList {...thisProps} />;
   document.body.innerHTML = await jsxToString.call(thisThis, component);
-  expect(screen.getByText("one")).toBeTruthy;
-  expect(screen.getByText("two")).toBeTruthy;
-  expect(screen.getByText("three")).toBeTruthy;
+  expect(screen.getByText("one")).toBeTruthy();
+  expect(screen.getByText("two")).toBeTruthy();
+  expect(screen.getByText("three")).toBeTruthy();
   expect(screen.getAllByText(",")).toHaveLength(2);
 });
 

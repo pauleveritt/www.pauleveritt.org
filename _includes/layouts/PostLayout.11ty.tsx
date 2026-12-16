@@ -1,5 +1,6 @@
 import { BaseLayout } from "../../components/BaseLayout";
 import { readFileSync } from "fs";
+import { html } from "jsx-async-runtime";
 import { DateTime } from "luxon";
 import { readableDate } from "../../components/PostListItem";
 import { CollectionItem } from "../../components/commonTypes";
@@ -85,7 +86,7 @@ export default class PostLayout {
           </li>
           <TagList tags={tags} />
         </ul>
-        {content}
+        {html(content)}
         {(nextPost || previousPost) && (
           <ul class="links-nextprev" title="Posts Navigation">
             {previousPost && (

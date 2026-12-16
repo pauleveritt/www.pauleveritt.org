@@ -10,29 +10,35 @@
     "debug": "DEBUG=Eleventy* npx @11ty/eleventy",
     "debugstart": "DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
     "benchmark": "DEBUG=Eleventy:Benchmark* npx @11ty/eleventy",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings",
     "test": "vitest run"
   },
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=26.15.0 <27"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.0.0-alpha.17",
-    "@11ty/eleventy-img": "^5.0.0-beta.9",
-    "@11ty/eleventy-navigation": "^0.3.5",
-    "@11ty/eleventy-plugin-bundle": "^2.0.2",
-    "@11ty/eleventy-plugin-rss": "^2.0.1",
-    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.0",
-    "@testing-library/dom": "^10.3.1",
-    "@types/luxon": "^3.4.2",
-    "@types/node": "^20.14.10",
-    "happy-dom": "^14.12.3",
-    "jsx-async-runtime": "^0.5.0",
-    "luxon": "^3.4.4",
-    "markdown-it-anchor": "^9.0.1",
-    "prettier": "^3.3.2",
-    "tsx": "^4.16.2",
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-navigation": "^1.0.5",
+    "@11ty/eleventy-plugin-bundle": "^3.0.7",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "@testing-library/dom": "^10.4.2",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "happy-dom": "^21.0.4",
+    "jsx-async-runtime": "^4.0.0",
+    "luxon": "^3.7.2",
+    "markdown-it-anchor": "^10.1.0",
+    "oxlint": "1.98.0",
+    "prettier": "^3.10.3",
+    "prismjs": "^1.30.0",
+    "tsx": "^4.23.16",
     "turndown": "^7.2.5",
-    "vitest": "^2.0.1"
+    "typescript": "5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

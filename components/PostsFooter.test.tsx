@@ -9,7 +9,7 @@ test("Renders PostsFooter component", async () => {
   };
   const component = <PostsFooter {...props} />;
   const result = await jsxToString(component);
-  expect(result).toBeTruthy;
+  expect(result).toBeTruthy();
   document.body.innerHTML = result;
   const footer = screen.getByTitle("More Posts").textContent.trim();
   expect(footer).toEqual("10 more posts can be found in the archive.");
@@ -21,5 +21,5 @@ test("No footer if not enough posts", async () => {
   };
   const component = <PostsFooter {...props} />;
   const result = await jsxToString(component);
-  expect(result).toBeFalsy;
+  expect(result).toBe("");
 });

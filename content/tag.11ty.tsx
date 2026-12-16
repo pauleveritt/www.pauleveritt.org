@@ -1,5 +1,5 @@
 import { BaseLayout } from "../components/BaseLayout";
-import { PostItem, PostList } from "../components/PostList";
+import { PostList } from "../components/PostList";
 
 export type TagPageData = {
   collections: any;

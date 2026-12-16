@@ -45,10 +45,10 @@ test("render heading with default name", async () => {
 
   const result = <Header />;
   document.body.innerHTML = await jsxToString.call(headerThis, result);
-  expect(screen.getByText(headerThis.metadata.title)).to.exist;
+  expect(screen.getByText(headerThis.metadata.title)).toBeTruthy();
   const entries = screen.getAllByRole("link") as HTMLAnchorElement[];
   expect(entries[1].href).toBe(collectionsAll[0].data.eleventyNavigation.url);
-  expect(entries[2].ariaCurrent).toBeUndefined;
+  expect(entries[1].getAttribute("aria-current")).toBeNull();
   expect(entries[2].href).toBe(collectionsAll[1].data.eleventyNavigation.url);
   expect(entries[2].getAttribute("aria-current")).toBe("page");
 });
