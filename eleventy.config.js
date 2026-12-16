@@ -72,7 +72,6 @@ export default function (eleventyConfig) {
   // For example, `./public/css/` ends up in `_site/css/`
   eleventyConfig.addPassthroughCopy({
     "./public/": "/",
-    "./node_modules/prismjs/themes/prism-okaidia.css": "/css/prism-okaidia.css",
   });
 
   // Animated GIFs in the old articles skip the image plugin, so copy them as is.

@@ -33,6 +33,7 @@ export type BaseLayoutThis = {
 export type BaseLayoutProps = {
   children?: JSX.Children;
   content?: string;
+  wide?: boolean;
   // "article" for posts; everything else is a "website" for Open Graph.
   ogType?: "article" | "website";
   // An extra schema.org node for this page, such as a BlogPosting.
@@ -41,7 +42,7 @@ export type BaseLayoutProps = {
 
 export function BaseLayout(
   this: BaseLayoutThis,
-  { children, content, ogType = "website", structuredData }: BaseLayoutProps,
+  { children, content, wide, ogType = "website", structuredData }: BaseLayoutProps,
 ) {
   const {
     description,
@@ -97,15 +98,25 @@ export function BaseLayout(
         <link rel="icon" href="/img/favicon.svg" />
       </head>
       <body>
-        <a href="#skip" class="visually-hidden">
+        <a href="#skip" class="skip-link visually-hidden">
           Skip to main content
         </a>
 
         <Header />
 
-        {content && <main id="skip">{html(content)}</main>}
-        {children && <main id="skip">{children}</main>}
+        <main id="skip" class={wide ? "wide-layout" : undefined} tabindex={-1}>
+          {content && html(content)}
+          {children}
+        </main>
         <footer>
+          <div class="footer-inner">
+            <a href="/about/" class="footer-author">Paul Everitt</a>
+            <ul class="footer-links" aria-label="Follow Paul">
+              <li><a href="https://github.com/pauleveritt">GitHub</a></li>
+              <li><a href="https://fosstodon.org/@pauleveritt" rel="me">Mastodon</a></li>
+              <li><a href="/feed/feed.xml">RSS</a></li>
+            </ul>
+          </div>
           <div style="display: none">
             This page {baseURL} was built on {currentBuildDate}
           </div>

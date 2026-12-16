@@ -23,6 +23,7 @@ export type PostLayoutData = {
     posts: CollectionItem[];
   };
   content: string;
+  blades?: boolean;
   date: string;
   description?: string;
   metadata: SiteMetadata;
@@ -41,18 +42,31 @@ export default class PostLayout {
   }
 
   render(this: PostLayoutThis, data: PostLayoutData) {
-    const { collections, content, date, description, metadata, tags, title, page } =
+    const { blades, collections, content, date, description, metadata, tags, title, page } =
       data;
-    const okaidia = readFileSync(
-      "node_modules/prismjs/themes/prism-okaidia.css",
-      { encoding: "utf8", flag: "r" },
-    );
-    const diff = readFileSync("public/css/prism-diff.css", {
-      encoding: "utf8",
-      flag: "r",
-    });
-    this.css(okaidia, null, page.url);
-    this.css(diff, null, page.url);
+    if (/<(?:pre|code)\b[^>]*\sclass=["'][^"']*\blanguage-/i.test(content)) {
+      this.css(
+        readFileSync("node_modules/prismjs/themes/prism-okaidia.css", "utf8"),
+        null,
+        page.url,
+      );
+    }
+    if (/<(?:pre|code)\b[^>]*\sclass=["'][^"']*\blanguage-diff\b/i.test(content)) {
+      this.css(readFileSync("public/css/prism-diff.css", "utf8"), null, page.url);
+    }
+    if (blades) {
+      const contentModules = "node_modules/@sveti/blades/css/layered/content";
+      const styles = [
+        `${contentModules}/typography.css`,
+        `${contentModules}/table.css`,
+        "_includes/layouts/blades-content.css",
+      ].map((file) => readFileSync(file, "utf8"));
+      this.css(
+        `@scope (.blades-content) to (:scope > :is(header, nav)) {\n${styles.join("\n")}\n}`,
+        null,
+        page.url,
+      );
+    }
 
     const thisDate = new Date(date);
     const dt = DateTime.fromJSDate(thisDate, { zone: "utc" }).toFormat(
@@ -78,30 +92,39 @@ export default class PostLayout {
     };
 
     return (
-      <BaseLayout ogType="article" structuredData={blogPosting}>
-        <h1>{title}</h1>
-        <ul class="post-metadata">
-          <li>
-            <time dateTime={dt}>{rd}</time>
-          </li>
-          <TagList tags={tags} />
-        </ul>
-        {html(content)}
-        {(nextPost || previousPost) && (
-          <ul class="links-nextprev" title="Posts Navigation">
-            {previousPost && (
+      <BaseLayout wide ogType="article" structuredData={blogPosting}>
+        <article
+          aria-labelledby="post-title"
+          class={blades ? "post blades-content" : "post"}
+        >
+          <header>
+            <h1 id="post-title">{title}</h1>
+            <ul class="post-metadata">
               <li>
-                Previous:{" "}
-                <a href={previousPost.page.url}>{previousPost.data.title}</a>
+                <time dateTime={dt}>{rd}</time>
               </li>
-            )}
-            {nextPost && (
-              <li>
-                Next: <a href={nextPost.page.url}>{nextPost.data.title}</a>
-              </li>
-            )}
-          </ul>
-        )}
+              <TagList tags={tags} />
+            </ul>
+          </header>
+          {html(content)}
+          {(nextPost || previousPost) && (
+            <nav aria-label="Post navigation">
+              <ul class="links-nextprev">
+                {previousPost && (
+                  <li>
+                    Previous:{" "}
+                    <a href={previousPost.page.url}>{previousPost.data.title}</a>
+                  </li>
+                )}
+                {nextPost && (
+                  <li>
+                    Next: <a href={nextPost.page.url}>{nextPost.data.title}</a>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          )}
+        </article>
       </BaseLayout>
     );
   }

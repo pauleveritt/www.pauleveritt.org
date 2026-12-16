@@ -32,11 +32,12 @@ test("Post URL equals URL active", async () => {
 });
 
 test("HTML and readable date format", async () => {
-  const result = <PostListItem {...props} />;
+  const result = <PostListItem {...props} description="A short summary." />;
   document.body.innerHTML = await jsxToString.call(postContext, result);
   const time = screen.getByRole("time");
   expect(time.getAttribute("dateTime")).toEqual("2022-12-01");
   expect(time.textContent).toEqual("December 2022");
+  expect(time.previousElementSibling).toBe(screen.getByText("A short summary."));
 });
 
 test("Link text has title when provided", async () => {

@@ -13,11 +13,21 @@ beforeAll(async () => {
 test("Site renders", () => {
   const document = getEleventyDoc(siteResults, "/");
   const screen = within(document.body);
-  expect(screen.getByText("Latest 2 Posts")).toBeTruthy();
-  // TODO Bring this back when there are more than a few posts
-  // expect(screen.getByTitle("More Posts").textContent).toEqual(
-  //   "3 more posts can be found in the archive.",
-  // );
+  expect(
+    screen.getByRole("heading", { level: 1, name: "AI Our Way" }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole("link", { name: "Start here" }).getAttribute("href"),
+  ).toBe("#start-here");
+  const guides = within(screen.getByRole("region", { name: "Start Here" }));
+  expect(guides.getAllByRole("link")).toHaveLength(3);
+  expect(
+    guides.getByRole("link", { name: "Run agents on your own hardware" }).getAttribute("href"),
+  ).toBe("https://satyrn.ai/");
+  expect(
+    screen.getByRole("link", { name: "Browse the archive" }).getAttribute("href"),
+  ).toBe("/blog/");
+  expect(screen.getByText("It's like a CSS variable, but different!")).toBeTruthy();
 });
 
 test("Home page", () => {
@@ -57,7 +67,9 @@ test("Blog template renders", () => {
   expect(screen.getAllByText("Time to start blogging again")).toBeTruthy();
   expect(screen.getAllByText("July 2024")).toBeTruthy();
   expect(screen.getAllByText("Manage Numbering with CSS Counters")).toBeTruthy();
-  expect(document.head.innerHTML).toContain(".postlist {");
+  expect(
+    screen.getByRole("link", { name: "Restored articles" }).getAttribute("href"),
+  ).toBe("/articles/");
 });
 
 test("About page describes current work", () => {

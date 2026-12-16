@@ -32,7 +32,7 @@ test.each(restored)("restores %s", (url) => {
 });
 
 test("old articles stay out of the home page and feed", () => {
-  expect(site["/"]).toContain("Latest 2 Posts");
+  expect(site["/"]).toContain("Recent writing");
   expect(site["/"]).not.toContain("/articles/");
   expect(site["/feed/feed.xml"]).not.toContain("/articles/");
 });
